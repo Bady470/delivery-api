@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Delivery - Documentación</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            background: #1a73e8;
+            color: white;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        .sidebar h2 {
+            margin-top: 0;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .sidebar ul li {
+            margin: 12px 0;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .sidebar ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main content */
+        .content {
+            margin-left: 310px;
+            padding: 30px;
+        }
+
+        h1, h2, h3 {
+            color: #333;
+        }
+
+        .endpoint {
+            background: white;
+            border-left: 6px solid #1a73e8;
+            padding: 18px;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 6px;
+        }
+
+        .method {
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: white;
+        }
+        .GET { background: #34a853; }
+        .POST { background: #1a73e8; }
+        .PUT { background: #fbbc04; }
+        .DELETE { background: #ea4335; }
+
+        pre {
+            background: #2d2d2d;
+            padding: 10px;
+            color: #f8f8f2;
+            overflow-x: auto;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>API Delivery</h2>
+
+    <ul>
+        <li><a href="#intro">Introducción</a></li>
+        <li><a href="#install">Instalación</a></li>
+        <li><a href="#auth">Autenticación</a></li>
+
+        <li><strong>Endpoints</strong></li>
+        <li><a href="#login">POST /login</a></li>
+        <li><a href="#logout">POST /logout</a></li>
+
+        <li><a href="#users">Users</a></li>
+        <li><a href="#paquetes">Paquetes</a></li>
+        <li><a href="#camiones">Camiones</a></li>
+        <li><a href="#tipos">Tipos de Mercancía</a></li>
+        <li><a href="#me">GET /me</a></li>
+    </ul>
+</div>
+
+<div class="content">
+
+    <!-- Introducción -->
+    <h1 id="intro">📦 Documentación — API Delivery</h1>
+    <p>
+        Esta API gestiona usuarios, paquetes, camiones y tipos de mercancía para un sistema de servicio de Delivery.
+    </p>
+
+    <!-- Instalación -->
+    <h2 id="install">🚀 Instalación desde CERO (cuando se clona el repo)</h2>
+
+    <div class="endpoint">
+        <h3>1️⃣ Clonar repositorio</h3>
+        <pre>git clone https://tu-repo.git
+cd delivery-api</pre>
+
+        <h3>2️⃣ Instalar dependencias</h3>
+        <pre>composer install</pre>
+
+        <h3>3️⃣ Copiar archivo de entorno</h3>
+        <pre>cp .env.example .env</pre>
+
+        <h3>4️⃣ Generar key</h3>
+        <pre>php artisan key:generate</pre>
+
+        <h3>5️⃣ Configurar Base de Datos en .env</h3>
+
+        <h3>6️⃣ Migraciones</h3>
+        <pre>php artisan migrate --seed</pre>
+
+        <h3>7️⃣ Generar documentación Swagger</h3>
+        <pre>php artisan l5-swagger:generate</pre>
+
+        <h3>8️⃣ Iniciar servidor</h3>
+        <pre>php artisan serve</pre>
+    </div>
+
+    <!-- Autenticación -->
+    <h2 id="auth">🔐 Autenticación (Sanctum)</h2>
+    <p>La API utiliza tokens Bearer generados por Laravel Sanctum.</p>
+
+    <pre>Authorization: Bearer TU_TOKEN</pre>
+
+    <!-- POST Login -->
+    <div class="endpoint" id="login">
+        <span class="method POST">POST</span> <strong>/api/login</strong>
+        <p>Inicia sesión y retorna un token de acceso.</p>
+
+        <h4>Body:</h4>
+        <pre>{
+  "email": "admin@example.com",
+  "password": "123456"
+}</pre>
+
+        <h4>Respuesta:</h4>
+        <pre>{
+  "access_token": "TOKEN",
+  "token_type": "Bearer",
+  "user": {...}
+}</pre>
+    </div>
+
+    <!-- POST Logout -->
+    <div class="endpoint" id="logout">
+        <span class="method POST">POST</span> <strong>/api/logout</strong>
+        <p>Cierra sesión del usuario autenticado.</p>
+
+        <h4>Respuesta:</h4>
+        <pre>{ "message": "Token eliminado correctamente" }</pre>
+    </div>
+
+    <!-- Users CRUD -->
+    <h2 id="users">👤 Endpoints — Users</h2>
+
+    <div class="endpoint">
+        <span class="method GET">GET</span> <strong>/api/users</strong>
+        <p>Lista todos los usuarios.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method POST">POST</span> <strong>/api/users</strong>
+        <p>Crea un nuevo usuario.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method GET">GET</span> <strong>/api/users/{id}</strong>
+        <p>Muestra un usuario.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method PUT">PUT</span> <strong>/api/users/{id}</strong>
+        <p>Actualiza un usuario.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method DELETE">DELETE</span> <strong>/api/users/{id}</strong>
+        <p>Elimina un usuario.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method GET">GET</span> <strong>/api/users/camioneros</strong>
+        <p>Filtra y lista usuarios con rol "camionero".</p>
+    </div>
+
+    <!-- Paquetes -->
+    <h2 id="paquetes">📦 Endpoints — Paquetes</h2>
+
+    <div class="endpoint">
+        <span class="method GET">GET</span> /api/paquetes
+    </div>
+    <div class="endpoint">
+        <span class="method POST">POST</span> /api/paquetes
+    </div>
+    <div class="endpoint">
+        <span class="method GET">GET</span> /api/paquetes/{id}
+    </div>
+    <div class="endpoint">
+        <span class="method PUT">PUT</span> /api/paquetes/{id}
+    </div>
+    <div class="endpoint">
+        <span class="method DELETE">DELETE</span> /api/paquetes/{id}
+    </div>
+
+    <!-- Camiones -->
+    <h2 id="camiones">🚚 Endpoints — Camiones</h2>
+
+    <div class="endpoint">
+        <span class="method GET">GET</span> /api/camiones
+    </div>
+    <div class="endpoint">
+        <span class="method POST">POST</span> /api/camiones
+    </div>
+    <div class="endpoint">
+        <span class="method GET">GET</span> /api/camiones/{id}
+    </div>
+    <div class="endpoint">
+        <span class="method PUT">PUT</span> /api/camiones/{id}
+    </div>
+    <div class="endpoint">
+        <span class="method DELETE">DELETE</span> /api/camiones/{id}
+    </div>
+
+    <!-- Tipos de mercancía -->
+    <h2 id="tipos">📋 Endpoints — Tipo de Mercancía</h2>
+
+    <div class="endpoint">
+        <span class="method GET">GET</span> /api/tipo-mercancia
+    </div>
+    <div class="endpoint">
+        <span class="method POST">POST</span> /api/tipo-mercancia
+    </div>
+    <div class="endpoint">
+        <span class="method GET">GET</span> /api/tipo-mercancia/{id}
+    </div>
+    <div class="endpoint">
+        <span class="method PUT">PUT</span> /api/tipo-mercancia/{id}
+    </div>
+    <div class="endpoint">
+        <span class="method DELETE">DELETE</span> /api/tipo-mercancia/{id}
+    </div>
+
+    <!-- Me -->
+    <h2 id="me">🙋 Endpoint — Perfil del usuario autenticado</h2>
+
+    <div class="endpoint">
+        <span class="method GET">GET</span> <strong>/api/me</strong>
+        <p>Retorna los datos del usuario autenticado.</p>
+    </div>
+
+</div>
+
+</body>
+</html>
